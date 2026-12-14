@@ -1,7 +1,7 @@
-/*
+/**
  * Description: 0-based, [l, r] range sum
  * Time: O(\log n)
-*/
+ */
 vector<int> seg;
 int sz;
 

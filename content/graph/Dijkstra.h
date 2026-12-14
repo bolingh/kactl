@@ -1,26 +1,24 @@
+/**
+ * Description: dis[x] = distance from src to x. 1e18 if unreachable.
+ * Usage: g[u] = {{v1, wt1}, ...}
+ */
 #define pii pair<int, int>
-#define f first
-#define s second
-
-vector<int> dijkstra(vector<vector<pii>> &v, int &st) { // graph, start
-    // v[i].f --> point, v[i].s --> weight
-    int n = v.size();
-    vector<int> ans(n, INT_MAX);
-    vector<bool> vst(n);
-    priority_queue<pii, vector<pii>, greater<pii>> pq;
-    //pq.top().f --> weight, pq.top().s --> point
-    ans[st] = 0;
-    pq.push({0, st});
-    while(!pq.empty()) {
-        int x = pq.top().s; pq.pop();
-        if(vst[x]) continue;
-        vst[x] = 1;
-        for(auto &i : v[x]) {
-            if(ans[x] + i.s < ans[i.f]) {
-                ans[i.f] = ans[x] + i.s;
-                pq.push({ans[i.f], i.f});
-            }
-        }
+vector<int> dijkstra(vector<vector<pii>> &g, int src) {
+  vector<int> dis(g.size(), 1e18);
+  priority_queue<pii, vector<pii>, greater<pii>> pq;
+  pq.push({0, src});
+  dis[src] = 0;
+  while (!pq.empty()) {
+    auto [d, cur] = pq.top();
+    pq.pop();
+    if (d != dis[cur])  continue;
+    for (auto [nx, wt] : g[cur]) {
+      if (dis[nx] > dis[cur] + wt) {
+        dis[nx] = dis[cur] + wt;
+        pq.push({dis[nx], nx});
+      }
     }
-    return ans;
+  }
+  return dis;
 }
+

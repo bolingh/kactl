@@ -1,6 +1,6 @@
-/*
+/**
  * Description: 1-based, [l, r]
-*/
+ */
 const int maxn = 305;
 int bit[maxn][maxn];
 

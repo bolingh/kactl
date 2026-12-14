@@ -1,3 +1,5 @@
+// priority_queue<T, vector<T>, greater<T>> min_pq;
+
 struct Task {
     int id;
     int priority;

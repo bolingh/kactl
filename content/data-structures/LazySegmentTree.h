@@ -1,7 +1,7 @@
-/*
+/**
  * Description: 1-based, [l, r] range sum
  * Time: O(\log n)
-*/
+ */
 const int maxn = 2e5 + 1;
 int arr[maxn], seg[maxn << 2], tag[maxn << 2];
 #define m ((l + r) >> 1)
